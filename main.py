@@ -91,9 +91,8 @@ def run(args) -> int:
 
         if args.mode == "process":
             transforms = [create_moving_average(args.window)]
-            combined = create_pipeline(transforms)
             pipeline = Pipeline(filtered)
-            data = pipeline.process(combined)
+            data = pipeline.process(*transforms)
 
         elif args.mode == "analyze":
             filtered_series = TimeSeries.from_records(filtered)

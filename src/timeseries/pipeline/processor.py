@@ -21,12 +21,24 @@ class Pipeline:
         self.records = list(records)
         return self
 
-    @log_calls
     @count_calls
-    def process(self, transforms):
-        """Применяет список преобразований последовательно."""
+    @log_calls
+    def process(self, *transforms):
+        """Применяет преобразования последовательно.
+
+        Принимает как отдельные функции (`process(f1, f2)`),
+        так и список/кортеж (`process([f1, f2])`),
+        так и одну функцию-обёртку (`process(combined)`).
+        """
+        # Если передали список/кортеж — распаковываем
+        if len(transforms) == 1 and isinstance(transforms[0], (list, tuple)):
+            transforms = tuple(transforms[0])
+
         result = self.records
         for transform in transforms:
+            if not callable(transform):
+                raise TypeError(f"Ожидалась функция, получено: {transform!r}")
             result = transform(result)
+
         self.records = result
         return self.records

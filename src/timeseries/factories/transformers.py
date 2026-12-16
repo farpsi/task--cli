@@ -21,9 +21,22 @@ def create_value_threshold_filter(min_value):
     return apply
 
 
-def create_moving_average(window_size):
-    """Скользящее среднее: добавляет поле moving_average."""
+def create_moving_average(window_size: int):
+    """Скользящее среднее: добавляет поле moving_average.
+
+    Args:
+        window_size: размер окна, должен быть > 0.
+
+    Raises:
+        ValueError: если window_size <= 0 (проверяется сразу при создании).
+    """
+    if not isinstance(window_size, int):
+        raise ValueError("window_size должен быть целым числом")
+    if window_size <= 0:
+        raise ValueError("window_size должен быть > 0")
+
     def apply(records):
+        # защита на случай, если apply вызвали отдельно от фабрики
         if window_size <= 0:
             raise ValueError("window_size должен быть > 0")
 
@@ -39,7 +52,6 @@ def create_moving_average(window_size):
         return result
 
     return apply
-
 
 def create_pipeline(transforms):
     """Объединяет преобразования в конвейер."""
