@@ -11,3 +11,7 @@ htmlcov/
 *.egg-info/
 dist/
 build/
+*.stats
+profile*.stats
+data/timeseries_large.json
+data/output_large.json
