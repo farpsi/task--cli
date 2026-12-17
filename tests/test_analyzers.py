@@ -85,3 +85,24 @@ def test_group_by_month():
     assert result["2026-12"]["count"] == 2
     assert result["2026-12"]["mean"] == 21.0
     assert result["2027-01"]["count"] == 1
+
+def test_from_csv(tmp_path):
+    file = tmp_path / "data.csv"
+    file.write_text("date,value\n2026-12-01,20.5\n2026-12-02,22.0\n", encoding="utf-8")
+    series = TimeSeries.from_csv(file)
+    assert len(series) == 2
+    assert series[0]["value"] == 20.5
+
+
+def test_from_csv_empty(tmp_path):
+    file = tmp_path / "empty.csv"
+    file.write_text("date,value\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        TimeSeries.from_csv(file)
+
+
+def test_from_csv_invalid_columns(tmp_path):
+    file = tmp_path / "bad.csv"
+    file.write_text("day,temp\n2026-12-01,20.5\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        TimeSeries.from_csv(file)

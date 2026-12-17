@@ -1,5 +1,6 @@
 """Класс TimeSeries: временной ряд с магическими методами и @classmethod."""
 import json
+import csv
 from pathlib import Path
 
 from ..decorators.tools import log_calls, count_calls, measure_time
@@ -32,6 +33,29 @@ class TimeSeries:
         """Заменяет содержимое и возвращает self (удобно для цепочек)."""
         self.records = list(records)
         return self
+
+    @classmethod
+    def from_csv(cls, path, delimiter=","):
+        """Альтернативный конструктор: загрузка из CSV-файла."""
+        path = Path(path)
+        records = []
+        with path.open("r", encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file, delimiter=delimiter)
+            if not reader.fieldnames or {"date", "value"} - set(reader.fieldnames):
+                raise ValueError("CSV должен содержать колонки date и value")
+
+            for row in reader:
+                try:
+                    records.append({
+                        "date": row["date"].strip(),
+                        "value": float(row["value"]),
+                    })
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"Некорректная строка CSV: {row!r}") from exc
+
+        if not records:
+            raise ValueError("Пустой CSV-файл")
+        return cls(records)
 
     @classmethod
     def from_json(cls, path):

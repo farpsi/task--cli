@@ -78,11 +78,18 @@ def run(args) -> int:
         return 1
 
     try:
-        series = TimeSeries.from_json(input_path)
+        suffix = input_path.suffix.lower()
+        if suffix == ".json":
+            series = TimeSeries.from_json(input_path)
+        elif suffix == ".csv":
+            series = TimeSeries.from_csv(input_path)
+        else:
+            logger.error("Неподдерживаемый формат файла: %s", suffix)
+            return 2
     except json.JSONDecodeError as exc:
         logger.error("Ошибка разбора JSON: %s", exc)
         return 2
-    except OSError as exc:
+    except (OSError, ValueError) as exc:
         logger.error("Ошибка чтения файла: %s", exc)
         return 3
 
