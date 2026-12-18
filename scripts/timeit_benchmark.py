@@ -1,6 +1,11 @@
 """Сравнение O(n*w) и O(n) реализаций скользящего среднего через timeit."""
 import timeit
 from collections import deque
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 from src.timeseries.factories.transformers import create_moving_average
 

@@ -3,11 +3,14 @@ import cProfile
 import io
 import pstats
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 from main import build_parser, run
 from src.timeseries import setup_logging
 
-ROOT = Path(__file__).resolve().parent.parent
 PROJECT_PREFIXES = (str(ROOT / "main.py"), str(ROOT / "src"))
 
 
@@ -38,8 +41,8 @@ def main():
     for name, nc, tt, ct in entries[:10]:
         print(f"{name:<45}{nc:>8}{tt:>10.6f}{ct:>10.6f}")
 
-    print("\nВывод pstats по src/:")
-    stats.sort_stats("tottime").print_stats(str(ROOT / "src"))
+    #print("\nВывод pstats по src/:")
+    #stats.sort_stats("tottime").print_stats(str(ROOT / "src"))
     print(stream.getvalue())
 
 
