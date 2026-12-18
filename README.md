@@ -9,8 +9,10 @@
 
 ## Установка
 
-``` git clone https://github.com/farpsi/task--cli.git
-cd task--cli ```
+```
+git clone https://github.com/farpsi/task--cli.git
+cd task--cli
+```
 
 ## Описание предметной области
 
@@ -18,7 +20,7 @@ cd task--cli ```
 
 ## Структура каталогов
 
-```text
+```
 timeseries-cli/
 ├── README.md
 ├── REPORT.md
@@ -59,10 +61,10 @@ timeseries-cli/
 │   └── test_pipeline.py
 └── examples/
     └── demo_usage.sh
-    ```
+```
     
-## Аргументы CLI
-
+ Аргументы CLI
+---
 | Аргумент | Короткий | Обязательный | Тип | Назначение |
 |---|---|
 | --input | -i | да | str | путь к входному файлу (.json / .csv) |
