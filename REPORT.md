@@ -45,7 +45,7 @@
 ## Архитектура проекта
 
 ### Структура каталогов
-
+```
 timeseries-cli/
 ├── README.md
 ├── REPORT.md
@@ -87,6 +87,7 @@ timeseries-cli/
 │   └── test_pipeline.py
 └── examples/
     └── demo_usage.sh
+```
 
 ### Описание модулей
 
