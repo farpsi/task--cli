@@ -62,6 +62,7 @@ timeseries-cli/
 ├── scripts/
 │   ├── gen_large_data.py
 │   ├── profile_report.py
+│   ├── benchmark_modes.py
 │   └── timeit_benchmark.py
 ├── src/
 │   └── timeseries/
@@ -244,3 +245,4 @@ python main.py -i data/timeseries.json --mode stats --window 3 --verbose
 Приложение 2 (data/app.log)
 ![alt text](image-4.png)
 Приложение 3 (История коммитов)
+![alt text](image-5.png)
